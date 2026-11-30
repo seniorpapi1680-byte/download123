@@ -21,9 +21,6 @@ jobs:
           java-version: "17"
           distribution: "temurin"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -31,7 +28,12 @@ jobs:
           validate-wrappers: false
 
       - name: Build ARM64 Debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+          gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload YouTubeFeedManager.apk artifact
         uses: actions/upload-artifact@v4
