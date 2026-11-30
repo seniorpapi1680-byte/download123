@@ -33,6 +33,15 @@ jobs:
           ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+          python3 -c '
+          from pathlib import Path
+          import re
+          p = Path("app/build.gradle.kts")
+          text = p.read_text(encoding="utf-8")
+          text = re.sub(r"abiFilters\([^\)]*\)", "", text)
+          text = re.sub(r"splits\s*\{[\s\S]*?\n\s*\}", "", text)
+          p.write_text(text, encoding="utf-8")
+          '
           gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload YouTubeFeedManager.apk artifact
