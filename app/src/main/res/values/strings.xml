@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YouTube Feed Manager</string>
+    <string name="tab_all">TODOS</string>
+    <string name="tab_shorts">SOLO SHORTS</string>
+    <string name="nav_feed">Enlaces</string>
+    <string name="nav_files">Archivos</string>
+    <string name="btn_import">Importar</string>
+    <string name="btn_update">Actualizar</string>
+    <string name="btn_delete_all">Borrar todo</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_confirm_delete">Confirmar borrado</string>
+    <string name="delete_all_title">Borrar archivos administrados</string>
+    <string name="delete_all_message">Se eliminarán únicamente los videos locales administrados por YouTube Feed Manager en Movies/YouTube Feed/ y sus registros locales. Esta acción no puede deshacerse.</string>
+    <string name="no_videos_title">Sin videos todavía</string>
+    <string name="no_videos_subtitle">Comparte un enlace desde YouTube o importa archivos locales para comenzar.</string>
+    <string name="no_local_files_subtitle">Usa Importar para copiar videos a Movies/YouTube Feed/Videos/ o Shorts/.</string>
+    <string name="saved_count_format">%1$d videos guardados</string>
+</resources>
